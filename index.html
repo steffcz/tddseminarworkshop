@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDD Seminar-Workshop & Competition</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000000;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(147, 51, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(168, 85, 247, 0.08) 0%, transparent 50%);
+            min-height: 100%;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        html {
+            height: 100%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            background: rgba(10, 10, 10, 0.95);
+            border: 1px solid rgba(147, 51, 234, 0.3);
+            border-radius: 2px;
+            padding: 4rem 3rem;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(147, 51, 234, 0.2);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, transparent 0%, rgba(147, 51, 234, 0.08) 50%, transparent 100%),
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(236, 72, 153, 0.05) 2px,
+                    rgba(236, 72, 153, 0.05) 4px
+                );
+            opacity: 0.4;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+        
+        .header h1 {
+            color: #ffffff;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.01em;
+        }
+        
+        .welcome-text {
+            font-size: 1.1rem;
+            color: #808080;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+        
+        .action-items {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .action-item {
+            background: rgba(15, 15, 15, 0.8);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            border-radius: 1px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .action-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(236, 72, 153, 0.7), transparent);
+        }
+        
+        .action-item:hover {
+            border-color: rgba(147, 51, 234, 0.4);
+            box-shadow: 0 0 30px rgba(147, 51, 234, 0.15);
+        }
+        
+        .action-item h3 {
+            color: #ffffff;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        
+        .action-number {
+            background: rgba(147, 51, 234, 0.3);
+            color: #ffffff;
+            width: 32px;
+            height: 32px;
+            border-radius: 1px;
+            border: 1px solid rgba(236, 72, 153, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+        
+        .details {
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+        
+        .important-note {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            border-radius: 1px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            color: #ec4899;
+            font-weight: 400;
+        }
+        
+        .submission-section {
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid rgba(147, 51, 234, 0.4);
+            border-radius: 1px;
+            padding: 3rem;
+            text-align: center;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submission-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 49%, rgba(236, 72, 153, 0.08) 50%, transparent 51%);
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .submission-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+            color: #ffffff;
+        }
+        
+        .deadline {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin: 1.5rem 0;
+            position: relative;
+            z-index: 1;
+            color: #ec4899;
+        }
+        
+        .submit-btn {
+            background: rgba(147, 51, 234, 0.15);
+            color: #ffffff;
+            padding: 1rem 2.5rem;
+            border: 1px solid rgba(147, 51, 234, 0.4);
+            border-radius: 1px;
+            font-size: 1rem;
+            font-weight: 400;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.02em;
+        }
+        
+        .submit-btn:hover {
+            background: rgba(147, 51, 234, 0.25);
+            border-color: rgba(236, 72, 153, 0.6);
+        }
+        
+        .timeline {
+            background: rgba(15, 15, 15, 0.8);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            border-radius: 1px;
+            padding: 3rem;
+        }
+        
+        .timeline h3 {
+            color: #ffffff;
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(20, 20, 20, 0.5);
+            border: 1px solid rgba(147, 51, 234, 0.15);
+            border-radius: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:hover {
+            border-color: rgba(147, 51, 234, 0.3);
+        }
+        
+        .timeline-date {
+            background: rgba(147, 51, 234, 0.2);
+            color: #ffffff;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            border-radius: 1px;
+            font-weight: 400;
+            margin-right: 1.5rem;
+            min-width: 120px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            color: #b0b0b0;
+        }
+        
+        .timeline-content strong {
+            color: #ffffff;
+            font-weight: 500;
+        }
+        
+        .reference-link {
+            color: #9333ea;
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(147, 51, 234, 0.4);
+        }
+        
+        .reference-link:hover {
+            color: #ec4899;
+            border-bottom-color: rgba(236, 72, 153, 0.6);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header {
+                padding: 3rem 2rem;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .timeline-date {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .action-item {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>🚀 Programming Competition</h1>
+            <div class="subtitle">Test Driven Development Seminar-Workshop and Competition</div>
+            <div class="subtitle">Implementing Conway's Game of Life</div>
+            <p class="welcome-text">Hello Participant! You are here because you have successfully applied to participate in our upcoming competition.</p>
+        </header>
+
+        <section class="action-items">
+            <article class="action-item">
+                <h3>
+                    <span class="action-number">1</span>
+                    Action Item 1: Form Teams of 2-3 Members
+                </h3>
+                <div class="details">
+                    <strong>Details & Requirements:</strong><br>
+                    Collaborate with 2-3 team members to tackle this programming challenge together. Choose your teammates wisely as you'll be working closely throughout the competition.
+                </div>
+            </article>
+
+            <article class="action-item">
+                <h3>
+                    <span class="action-number">2</span>
+                    Action Item 2: Implement Conway's Game of Life Program
+                </h3>
+                <div class="details">
+                    <strong>Details and Requirements:</strong><br>
+                    Program should accept number of generations as input and output the simulation results.<br><br>
+                    <strong>Reference:</strong> <a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" target="_blank" rel="noopener noreferrer" class="reference-link">Wikipedia article on Conway's Game of Life</a>
+                </div>
+                <div class="important-note">
+                    <strong>⚠️ IMPORTANT:</strong> Readability and Maintainability should be a top consideration when designing your program and writing the code.
+                </div>
+            </article>
+
+            <article class="action-item">
+                <h3>
+                    <span class="action-number">3</span>
+                    Action Item 3: Write Tests for Your Program
+                </h3>
+                <div class="details">
+                    <strong>Details and Requirements:</strong><br>
+                    • Automated tests preferred<br>
+                    • Try test-first/TDD approach<br>
+                    • If manual testing, document your test evidence<br>
+                    • <strong>Any programming language is welcome for this activity</strong>
+                </div>
+                <div class="important-note">
+                    <strong>💡 Explore:</strong> You are encouraged to explore <a href="https://cyber-dojo.org" target="_blank" rel="noopener noreferrer" class="reference-link">cyber-dojo.org</a> - Our guest might end up using this platform during the workshop.
+                </div>
+            </article>
+        </section>
+
+        <section class="submission-section">
+            <h3>📝 Submit Your Challenge</h3>
+            <div class="deadline">Deadline: October 26, 11:59 PM</div>
+            <p>1 submission per team only</p>
+            <a href="https://forms.gle/ff3onqMSYu2SuT4r7" target="_blank" rel="noopener noreferrer" class="submit-btn">
+                Submit Here
+            </a>
+        </section>
+
+        <section class="timeline">
+            <h3>📅 Important Dates</h3>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">Oct 26</div>
+                <div class="timeline-content">
+                    <strong>Submission Deadline</strong><br>
+                    Submit your challenge by 11:59 PM
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">Oct 27</div>
+                <div class="timeline-content">
+                    <strong>Code Review & Challenge Update</strong><br>
+                    TDD-inspired code review session with feedback and next challenge details
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">Nov 3</div>
+                <div class="timeline-content">
+                    <strong>Onboarding Session</strong><br>
+                    9:00 AM at CCS DreamScape Laboratory
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">Nov 4</div>
+                <div class="timeline-content">
+                    <strong>Culmination and Seminar Workshop</strong><br>
+                    Led by Visiting Industry Lecturer Mr. Junilu Lacar<br>
+                    <em>🤝 Volunteer Opportunity: If you have a laptop and development environment, consider volunteering to pair with our guest during the workshop!</em>
+                </div>
+            </div>
+        </section>
+    </main>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99158b1856fecb79',t:'MTc2MDkzMjE0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
